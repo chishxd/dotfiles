@@ -196,8 +196,8 @@ vim.pack.add({
   'https://github.com/lewis6991/gitsigns.nvim',
   -- gruvbox theme
   "https://github.com/sainnhe/gruvbox-material",
-  -- tokyonight theme
-  "https://github.com/folke/tokyonight.nvim",
+  -- kanagawa theme
+  "https://github.com/rebelot/kanagawa.nvim",
   -- the wakatime for hackatime
   "https://github.com/wakatime/vim-wakatime",
   -- lualine
@@ -217,7 +217,7 @@ vim.pack.add({
 })
 
 vim.o.background = "dark"
-vim.cmd.colorscheme("tokyonight-night")
+vim.cmd.colorscheme("kanagawa-dragon")
 -- vim.g.gruvbox_material_background = "medium" -- 'hard', 'medium', or 'soft'
 -- vim.g.gruvbox_material_transparent_background = 1
 
