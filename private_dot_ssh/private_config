@@ -27,3 +27,9 @@ Host raspi
 	User pi
 	IdentityFile ~/.ssh/id_ed25519_raspi
 	IdentitiesOnly yes
+
+Host forgejo
+    HostName raspi.local
+    User git
+    IdentityFile ~/.ssh/id_ed25519_forgejo
+    IdentitiesOnly yes

@@ -108,7 +108,7 @@ input {
 
 output "eDP-1" {
     mode "1920x1080@144.003"
-    scale 1.5
+    scale 1.25
     position x=0 y=0
 }
 
@@ -368,8 +368,13 @@ window-rule {
 window-rule {
   match app-id="ghostty"
   draw-border-with-background false
-  
 }
+
+window-rule {
+  match app-id="zen"
+  draw-border-with-background false
+}
+
 window-rule {
     match is-floating=true
     focus-ring {
@@ -451,7 +456,7 @@ blur {
 
 window-rule {
   // Rounded corners for a modern look.
-  geometry-corner-radius 20
+  geometry-corner-radius 8
 
   // Clips window contents to the rounded corner boundaries.
   clip-to-geometry true
@@ -662,7 +667,7 @@ binds {
     Alt+Print { screenshot-window; }
 
     Alt+F4 repeat=false { close-window; }
-Super+Q hotkey-overlay-title="Open Terminal: Foot" { spawn "footclient"; }
+    Super+Q hotkey-overlay-title="Open Terminal: Foot" { spawn "foot"; }
 
     Super+z hotkey-overlay-title="Open a Terminal: GhosTTY" { spawn-sh "ghostty"; }
 
@@ -683,7 +688,6 @@ spawn-at-startup "vicinae" "server"
 spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
 spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
 spawn-at-startup "/usr/libexec/kf6/polkit-kde-authentication-agent-1"
-spawn-at-startup "foot" "--server"
 
 include "./noctalia.kdl"
 

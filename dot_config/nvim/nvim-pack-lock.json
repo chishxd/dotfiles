@@ -48,6 +48,10 @@
       "rev": "4a6883cb13fe097a20a046eb55f6dffd239276e3",
       "src": "https://github.com/stevearc/quicker.nvim"
     },
+    "tokyonight.nvim": {
+      "rev": "d8e9ca64c0b8e574051f14bf1486ecd12b81de89",
+      "src": "https://github.com/folke/tokyonight.nvim"
+    },
     "vim-wakatime": {
       "rev": "98cb7a8a09f8a0cb225b5955bf491ffb9860569f",
       "src": "https://github.com/wakatime/vim-wakatime"

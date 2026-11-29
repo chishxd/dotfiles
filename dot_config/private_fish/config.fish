@@ -15,6 +15,7 @@ set -gx DOTNET_ROOT "$HOME/.dotnet"
 set -gx PNPM_HOME "$HOME/.local/share/pnpm"
 set -gx BUN_INSTALL "$HOME/.bun"
 set -gx DENO_INSTALL "$HOME/.deno"
+set -gx EDITOR nvim
 
 # Load private secrets if the file exists
 if test -f ~/.secrets.fish
@@ -76,17 +77,6 @@ function nv
     end
 end
 
-# LazyVim smart launcher
-function nvl
-    if test (count $argv) -eq 0
-        env NVIM_APPNAME=nvim-lazyvim nvim .
-    else if test -d $argv[1]
-        cd $argv[1]; and env NVIM_APPNAME=nvim-lazyvim nvim .
-    else
-        env NVIM_APPNAME=nvim-lazyvim nvim $argv
-    end
-end
-
 # Yazi directory switcher (Official Fish wrapper)
 function y
     set tmp (mktemp -t "yazi-cwd.XXXXXX")
@@ -112,3 +102,7 @@ function dev
     tmux select-window -t $session:1
     tmux attach-session -t $session
 end
+
+
+# Added by Antigravity CLI installer
+set -gx PATH "/home/chish/.local/bin" $PATH

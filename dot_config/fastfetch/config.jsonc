@@ -17,42 +17,42 @@
     },
     {
       "type": "host",
-      "key": "󰌢 ",
+      "key": "Host",
       "keyColor": "green"
     },
     {
       "type": "cpu",
-      "key": "󰻠 ",
+      "key": "CPU",
       "keyColor": "green"
     },
     {
       "type": "gpu",
-      "key": "󰍹 ",
+      "key": "GPU",
       "keyColor": "green"
     },
     {
       "type": "memory",
-      "key": "󰑭 ",
+      "key": "RAM",
       "keyColor": "green"
     },
     {
       "type": "os",
-      "key": " ",
+      "key": "OS",
       "keyColor": "yellow"
     },
     {
       "type": "wm",
-      "key": "󱂬 ",
+      "key": "WM",
       "keyColor": "blue"
     },
     {
       "type": "terminal",
-      "key": "󰆍 ",
+      "key": "term",
       "keyColor": "blue"
     },
     {
       "type": "uptime",
-      "key": "󰥔 ",
+      "key": "uptime",
       "keyColor": "magenta"
     },
     {
