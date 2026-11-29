@@ -11,7 +11,10 @@ vim.g.mapleader = ' '
 -- To see documentation for an option, you can use `:h 'optionname'`, for example `:h 'number'`
 -- (Note the single quotes)
 
-vim.o.number = true -- Show line numbers in a column.
+vim.o.number = true        -- Show line numbers in a column.
+vim.o.numberwidth = 3      -- Shrinks the default 4-col number margin down to 3
+vim.o.signcolumn = "yes:1" -- Reserves 1 sign slot (git bar)
+vim.o.statuscolumn = '%=%{v:virtnum==0?(v:relnum==0?v:lnum:v:relnum):""} %s'
 
 -- Show line numbers relative to where the cursor is.
 -- Affects the 'number' option above, see `:h number_relativenumber`.
@@ -40,7 +43,7 @@ vim.o.foldlevelstart = 99
 vim.o.foldenable = true
 vim.o.foldtext = ""
 
-vim.o.foldcolumn = "1"
+vim.o.foldcolumn = "0"
 
 -- Indentation settings
 vim.opt.tabstop = 4        -- Number of spaces a tab counts for
