@@ -201,6 +201,8 @@ vim.pack.add({
   "https://github.com/sainnhe/gruvbox-material",
   -- kanagawa theme
   "https://github.com/rebelot/kanagawa.nvim",
+  -- tokyonight theme
+  "https://github.com/folke/tokyonight.nvim",
   -- the wakatime for hackatime
   "https://github.com/wakatime/vim-wakatime",
   -- lualine
@@ -220,7 +222,30 @@ vim.pack.add({
 })
 
 vim.o.background = "dark"
+require("kanagawa").setup({
+  colors = {
+    theme = {
+      all = {
+        ui = {
+          bg_gutter = "none"
+        }
+      }
+    }
+  },
+  overrides = function(colors)
+    local theme = colors.theme
+    return {
+      Pmenu      = { fg = theme.ui.shade0, bg = theme.ui.bg_p1 },
+      PmenuSel   = { fg = "NONE", bg = theme.ui.bg_p2 },
+      PmenuSbar  = { bg = theme.ui.bg_m1 },
+      PmenuThumb = { bg = theme.ui.bg_p2 },
+    }
+  end,
+})
+
 vim.cmd.colorscheme("kanagawa-dragon")
+
+
 -- vim.g.gruvbox_material_background = "medium" -- 'hard', 'medium', or 'soft'
 -- vim.g.gruvbox_material_transparent_background = 1
 
