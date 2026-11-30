@@ -52,9 +52,32 @@ if type -q rbenv
     rbenv init - fish | source
 end
 
-# Starship Prompt
-if type -q starship
-    starship init fish | source
+# Git prompt settings (used by fish_git_prompt)
+set -g __fish_git_prompt_showdirtystate 1
+set -g __fish_git_prompt_showuntrackedfiles 1
+set -g __fish_git_prompt_showupstream informative
+set -g __fish_git_prompt_color_branch magenta --bold
+set -g __fish_git_prompt_color_dirtystate red
+set -g __fish_git_prompt_color_untrackedfiles red
+set -g __fish_git_prompt_color_upstream red
+set -g __fish_git_prompt_color_stagedstate green
+
+function fish_prompt
+    set -l last_status $status   # must be captured first
+
+    set_color --bold cyan
+    echo -n (string replace -- $HOME '~' $PWD)
+    set_color normal
+
+    fish_git_prompt " (%s)"
+
+    if test $last_status -eq 0
+        set_color --bold green
+    else
+        set_color --bold red
+    end
+    echo -n ' > '
+    set_color normal
 end
 
 # -----------------------------------------------------------------------------
@@ -102,7 +125,3 @@ function dev
     tmux select-window -t $session:1
     tmux attach-session -t $session
 end
-
-
-# Added by Antigravity CLI installer
-set -gx PATH "/home/chish/.local/bin" $PATH
