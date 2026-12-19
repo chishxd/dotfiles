@@ -201,6 +201,10 @@ vim.pack.add({
   "https://github.com/sainnhe/gruvbox-material",
   -- kanagawa theme
   "https://github.com/rebelot/kanagawa.nvim",
+  -- lackluster theme
+  "https://github.com/slugbyte/lackluster.nvim",
+  --alabaster theme
+  "https://github.com/p00f/alabaster.nvim",
   -- the wakatime for hackatime
   "https://github.com/wakatime/vim-wakatime",
   -- everforest
@@ -230,7 +234,31 @@ vim.pack.add({
 vim.o.background = "dark"
 vim.g.gruvbox_material_background = "hard" -- 'hard', 'medium', or 'soft'
 vim.g.everforest_background = "hard"       -- 'hard', 'medium', or 'soft'
-vim.cmd.colorscheme("gruvbox-material")
+vim.g.gruvbox_material_better_performance = 1
+
+require("kanagawa").setup({
+  colors = {
+    theme = {
+      all = {
+        ui = { bg_gutter = "none" },
+        diag = {
+          error = "#c4746e", -- muted dragonRed instead of neon #E82424
+          -- optional, if warnings ever feel too loud in pitch black:
+          -- warning = "#c4b28a", -- muted dragonYellow instead of #FF9E3B
+        },
+      },
+    },
+  },
+  overrides = function(_)
+    return {
+      CursorLine  = { bg = "#201e1e" }, -- subtle highlight instead of bright bar
+      ColorColumn = { bg = "#1d1b1b" }, -- barely-there ruler line
+      LineNr      = { fg = "#5c5752" }, -- calm line numbers
+    }
+  end,
+})
+
+vim.cmd.colorscheme("kanagawa-dragon")
 
 
 -- ALL settings for FZF picker are here
@@ -261,6 +289,7 @@ end, { desc = "Toggle quickfix" })
 
 vim.keymap.set("n", "<leader>cq", vim.diagnostic.setqflist, { desc = "Diagnostics to quickfix" })
 
+require("hover_nav")
 
 require("gitsigns").setup({
   on_attach = function(bufnr)

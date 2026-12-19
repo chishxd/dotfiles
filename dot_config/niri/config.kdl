@@ -376,6 +376,11 @@ window-rule {
 }
 
 window-rule {
+    match app-id="zen" title="^Little Zen$"
+    open-floating true
+}   
+
+window-rule {
     match is-floating=true
     focus-ring {
         off
