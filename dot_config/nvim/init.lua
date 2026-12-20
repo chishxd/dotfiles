@@ -258,7 +258,7 @@ require("kanagawa").setup({
   end,
 })
 
-vim.cmd.colorscheme("kanagawa-dragon")
+vim.cmd.colorscheme("gruvbox-material")
 
 
 -- ALL settings for FZF picker are here
